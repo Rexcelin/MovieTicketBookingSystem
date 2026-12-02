@@ -1,5 +1,4 @@
-﻿
-namespace MovieTicketBookingSystem.Configurations;
+﻿ namespace MovieTicketBookingSystem.Configurations;
 
 public class JwtSettings
 {

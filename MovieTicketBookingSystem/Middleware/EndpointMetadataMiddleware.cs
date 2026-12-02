@@ -1,5 +1,4 @@
-﻿
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 
 namespace MovieTicketBookingSystem.Middleware;
@@ -42,8 +41,7 @@ public class EndpointMetadataMiddleware
             var allowAnonymous =
                 endpoint.Metadata.GetMetadata<IAllowAnonymous>() is not null;
 
-            var authorizeData =
-                endpoint.Metadata.GetOrderedMetadata<IAuthorizeData>();
+            var authorizeData = endpoint.Metadata.GetOrderedMetadata<IAuthorizeData>();
 
             _logger.LogInformation(
                 "AllowAnonymous: {AllowAnonymous}",

@@ -1,59 +1,60 @@
-# MovieTicketBookingFrontend
+# MovieTicketBookingFrontend (Angular)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.5.
+Angular frontend for the **MovieTicketBookingSystem** ASP.NET Core API.
 
-## Development server
+## 1. Replace your old frontend
 
-To start a local development server, run:
+1. Close VS Code. Rename your old folder to `MovieTicketBookingFrontend_old` (keep it as a backup).
+2. Extract this zip. You will get a new `MovieTicketBookingFrontend` folder.
+3. Open that folder in VS Code (File > Open Folder).
 
-```bash
-ng serve
+## 2. Requirements
+
+- Node.js 20.19+ or 22.12+ (check with `node -v`)
+- Backend running from Visual Studio using the **https** profile (https://localhost:7276)
+
+## 3. Run
+
+In the VS Code terminal (inside the `MovieTicketBookingFrontend` folder):
+
+```
+npm install
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+The app opens at http://localhost:4200.
 
-## Code scaffolding
+## How it talks to the backend (no CORS changes needed)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Your `Program.cs` has no CORS policy, so the browser would block calls from localhost:4200.
+To avoid touching the backend, `proxy.conf.json` forwards every `/api/...` request to
+`https://localhost:7276`. If your backend port is different, edit `proxy.conf.json`.
+(For a real deployment you would add CORS in Program.cs and set the full URL in `src/app/core/api-config.ts`.)
 
-```bash
-ng generate component component-name
+## Pages
+
+| Route | Who | What |
+|---|---|---|
+| /login, /register | everyone | Auth (JWT + refresh token, auto-refresh on 401) |
+| /movies | logged in | Movie list with search and paging |
+| /movies/:id | logged in | Movie details and upcoming shows |
+| /shows/:id/seats | logged in | Seat map, booking form |
+| /bookings, /bookings/:id | logged in | Your bookings, ticket view, cancel, print |
+| /admin | Admin | Dashboard |
+| /admin/movies | Admin | Movie CRUD |
+| /admin/theatres, /admin/theatres/:id/screens, /admin/screens/:id/seats | Admin | Theatres, screens, seats (bulk generator) |
+| /admin/shows | Admin | Show CRUD |
+| /admin/bookings | Admin | All bookings, search, cancel |
+
+Log in as the admin with the account whose email is in your User Secrets (`Admin:Email`).
+
+## Project structure
+
 ```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
+src/app/
+  core/      models.ts (DTO interfaces), api.ts (HTTP services), auth.service.ts,
+             auth.interceptor.ts, guards.ts, http-error.ts
+  shared/    navbar.component.ts, utils.ts
+  pages/     customer pages
+  pages/admin/  admin pages
 ```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
